@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HacknetExtension>
+  <Language>en-us</Language>
+  <Name>Broken Demo</Name>
+  <StartingVisibleNodes>playerComp ghostNode</StartingVisibleNodes>
+  <StartingMission>Missions/Start.xml</StartingMission>
+  <StartingActions>Actions/Traps.xml</StartingActions>
+  <Description>Deliberately broken fixture used to demonstrate hnx check diagnostics.</Description>
+  <StartsWithTutorial>false</StartsWithTutorial>
+  <HasIntroStartup>false</HasIntroStartup>
+  <StartingTheme>HacknetMint</StartingTheme>
+</HacknetExtension>

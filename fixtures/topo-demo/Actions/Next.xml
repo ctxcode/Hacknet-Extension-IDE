@@ -1,0 +1,5 @@
+<ConditionalActions>
+  <Instantly>
+    <RunFunction FunctionName="addFlags:next_loaded" Delay="1.5" DelayHost="jmail" FunctionValue="0" />
+  </Instantly>
+</ConditionalActions>

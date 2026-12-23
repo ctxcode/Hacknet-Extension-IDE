@@ -1,0 +1,17 @@
+[package]
+name = "hnx-diag"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+hnx-model = { path = "../hnx-model" }
+hnx-mod = { path = "../hnx-mod" }
+hnx-schema = { path = "../hnx-schema" }
+hnx-text = { path = "../hnx-text" }
+hnx-xml = { path = "../hnx-xml" }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

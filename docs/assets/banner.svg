@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="HNX Studio - AI-powered Hacknet extension IDE">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080d1a"/>
+      <stop offset="55%" stop-color="#0d1728"/>
+      <stop offset="100%" stop-color="#0a1c22"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111c31" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0d1728" stop-opacity="0.78"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.045"/>
+    </pattern>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="38"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="340" fill="url(#bg)"/>
+  <rect width="1280" height="340" fill="url(#grid)"/>
+  <circle cx="1120" cy="12" r="150" fill="#22d3ee" opacity="0.14" filter="url(#glow)"/>
+  <circle cx="1010" cy="330" r="130" fill="#34d399" opacity="0.10" filter="url(#glow)"/>
+
+  <!-- Logo mark -->
+  <rect x="72" y="94" width="84" height="84" rx="22" fill="#0b1220" stroke="url(#accent)" stroke-width="2.5"/>
+  <path d="M90 133l14 12-14 12" fill="none" stroke="#5eead4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M114 157h26" stroke="#22d3ee" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="140" cy="116" r="6" fill="#34d399"/>
+
+  <!-- Title -->
+  <text x="188" y="130" font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" font-size="58" font-weight="800" fill="#f8fafc" letter-spacing="2">HNX STUDIO</text>
+  <text x="190" y="166" font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" font-size="19" font-weight="600" fill="#7dd3fc" letter-spacing="3">AI-POWERED HACKNET EXTENSION IDE</text>
+  <text x="190" y="205" font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" font-size="16" fill="#cbd5e1">Diagnostics · Project Flow Canvas · Built-in Game Preview · Pathfinder Deploy &amp; Logs</text>
+
+  <!-- Feature pills -->
+  <g font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" font-size="13" font-weight="600">
+    <rect x="188" y="234" width="112" height="30" rx="15" fill="#0f2a33" stroke="#1f6f78"/>
+    <text x="244" y="254" text-anchor="middle" fill="#99f6e4">AI Assistant</text>
+
+    <rect x="312" y="234" width="112" height="30" rx="15" fill="#10233b" stroke="#24507a"/>
+    <text x="368" y="254" text-anchor="middle" fill="#bae6fd">Flow Canvas</text>
+
+    <rect x="436" y="234" width="144" height="30" rx="15" fill="#15213a" stroke="#3b4f7a"/>
+    <text x="508" y="254" text-anchor="middle" fill="#c7d2fe">Game Preview 2.0</text>
+
+    <rect x="592" y="234" width="148" height="30" rx="15" fill="#122a22" stroke="#27624c"/>
+    <text x="666" y="254" text-anchor="middle" fill="#a7f3d0">Diagnose &amp; Fix</text>
+  </g>
+
+  <!-- Mini flow card -->
+  <rect x="872" y="52" width="344" height="236" rx="20" fill="url(#card)" stroke="#26364f" stroke-width="1.5"/>
+
+  <g font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" font-size="12" font-weight="600">
+    <rect x="898" y="88" width="128" height="38" rx="9" fill="#0b2230" stroke="#22d3ee" stroke-opacity="0.65"/>
+    <text x="962" y="112" text-anchor="middle" fill="#a5f3fc">StartingMission</text>
+
+    <rect x="1060" y="88" width="126" height="38" rx="9" fill="#101f3a" stroke="#60a5fa" stroke-opacity="0.55"/>
+    <text x="1123" y="112" text-anchor="middle" fill="#bfdbfe">Mission</text>
+
+    <rect x="1060" y="162" width="126" height="38" rx="9" fill="#101f3a" stroke="#60a5fa" stroke-opacity="0.55"/>
+    <text x="1123" y="186" text-anchor="middle" fill="#bfdbfe">Actions</text>
+
+    <rect x="898" y="162" width="128" height="38" rx="9" fill="#0d2520" stroke="#34d399" stroke-opacity="0.55"/>
+    <text x="962" y="186" text-anchor="middle" fill="#a7f3d0">NextMission</text>
+
+    <path d="M1026 107h34" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+    <path d="M1053 101l8 6-8 6" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1123 126v36" stroke="#60a5fa" stroke-width="2"/>
+    <path d="M1117 155l6 8 6-8" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1060 181h-34" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+    <path d="M1033 175l-8 6 8 6" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M962 162c0-24 0-24 0-36" stroke="#34d399" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.7"/>
+
+    <circle cx="914" cy="236" r="4" fill="#34d399"/>
+    <text x="926" y="240" fill="#94a3b8" font-weight="500">Preview running · conditions watched</text>
+    <circle cx="914" cy="258" r="4" fill="#22d3ee"/>
+    <text x="926" y="262" fill="#94a3b8" font-weight="500">Errors jump straight to XML source</text>
+  </g>
+</svg>

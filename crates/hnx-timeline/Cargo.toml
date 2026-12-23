@@ -1,0 +1,18 @@
+[package]
+name = "hnx-timeline"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+hnx-text = { path = "../hnx-text" }
+hnx-model = { path = "../hnx-model" }
+hnx-topo = { path = "../hnx-topo" }
+hnx-schema = { path = "../hnx-schema" }
+hnx-xml = { path = "../hnx-xml" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

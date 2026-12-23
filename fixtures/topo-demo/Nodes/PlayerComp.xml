@@ -1,0 +1,6 @@
+<Computer id="playerComp" name="#PLAYERNAME# Workstation" type="empty">
+  <FastActionHost />
+  <portsForCrack val="101" />
+  <link target="routerComp" />
+  <dlink target="lateComp" />
+</Computer>

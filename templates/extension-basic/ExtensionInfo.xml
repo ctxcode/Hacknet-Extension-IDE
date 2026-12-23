@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HacknetExtension>
+  <Language>en-us</Language>
+  <Name>New Extension</Name>
+  <AllowSaves>true</AllowSaves>
+  <StartingVisibleNodes>playerComp</StartingVisibleNodes>
+  <StartingMission>Missions/Mission-Start.xml</StartingMission>
+  <StartingActions>Actions/StartingActions.xml</StartingActions>
+  <Description>A new Hacknet extension created with hnx-ide.</Description>
+  <StartsWithTutorial>false</StartsWithTutorial>
+  <HasIntroStartup>false</HasIntroStartup>
+  <StartingTheme>HacknetMint</StartingTheme>
+  <WorkshopDescription>New Hacknet extension</WorkshopDescription>
+  <WorkshopVisibility>2</WorkshopVisibility>
+  <WorkshopTags>Extension</WorkshopTags>
+  <WorkshopLanguage>English</WorkshopLanguage>
+  <WorkshopPublishID>NONE</WorkshopPublishID>
+</HacknetExtension>

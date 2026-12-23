@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mission id="startMission" activeCheck="false" shouldIgnoreSenderVerification="false">
+  <goals>
+    <!-- 占位目标：delay 必定能完成。换成 getadmin / filedownload / hasflag 等即可做出真实关卡 -->
+    <goal type="delay" time="5" />
+  </goals>
+  <missionStart val="1">addFlags:extension_started</missionStart>
+  <missionEnd val="1">addFlags:extension_complete</missionEnd>
+  <nextMission IsSilent="false">NONE</nextMission>
+  <email>
+    <sender>Extension System</sender>
+    <subject>Welcome</subject>
+    <body>Welcome to the extension. Complete the objective to finish the mission.</body>
+    <attachments>
+    </attachments>
+  </email>
+</mission>

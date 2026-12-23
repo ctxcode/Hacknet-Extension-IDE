@@ -1,0 +1,5 @@
+<Computer id="routerComp" name="Router" ip="10.0.0.1">
+  <link target="jmail" />
+  <dlink target="ghostTarget" />
+  <positionNear target="playerComp" position="1" total="2" />
+</Computer>

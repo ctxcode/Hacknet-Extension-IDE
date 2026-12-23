@@ -1,0 +1,4 @@
+<Computer id="ispComp" name="ISP Clone" ip="10.9.9.9" type="empty">
+  <ispSystem />
+  <unknownTag />
+</Computer>

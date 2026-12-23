@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "rules_rev": "2026-12-15.1",
+  "game": {
+    "name": "Hacknet",
+    "basis": "decompiled game source in _audit/decompiled/hacknet (audit report 2026-12-15)"
+  },
+  "extension_info": {
+    "root_tag": "HacknetExtension",
+    "tags": {
+      "Name": { "ty": "string", "required": true, "docs": "扩展显示名。VerifyExtensionInfo 要求非空且至少包含一个字母或数字。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:86", "Hacknet.Extensions/ExtensionInfo.cs:246"] },
+      "Language": { "ty": "string", "default": "en-us", "docs": "语言代码，默认 en-us。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:91"] },
+      "AllowSaves": { "ty": "bool", "default": true, "docs": "是否允许存档，默认 true。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:96"] },
+      "StartingVisibleNodes": { "ty": "string", "default": "", "docs": "逗号/空格/斜杠分隔的初始可见节点列表；节点不存在时静默跳过。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:101", "Hacknet.Extensions/ExtensionLoader.cs:67"] },
+      "StartingMission": { "ty": "string", "default": "NONE", "docs": "启动任务文件路径；NONE 会被解析为 null（无启动任务）。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:107"] },
+      "StartingActions": { "ty": "string", "default": "NONE", "docs": "启动时加载的 ConditionalActions 文件路径；NONE 会被解析为 null。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:116"] },
+      "Description": { "ty": "string", "default": "", "docs": "扩展描述。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:125"] },
+      "Faction": { "ty": "string", "repeat": true, "docs": "Faction 描述文件路径，可重复出现。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:130"] },
+      "StartsWithTutorial": { "ty": "bool", "default": false, "docs": "是否从教程开始。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:135"] },
+      "HasIntroStartup": { "ty": "bool", "default": true, "docs": "是否播放标准开场启动序列；为 false 且非教程时才会自动发送启动任务邮件。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:140", "Hacknet.Extensions/ExtensionLoader.cs:127"] },
+      "StartingTheme": { "ty": "string", "default": "HacknetBlue", "docs": "内置主题名（小写比较）或扩展内主题文件相对路径。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:145", "Hacknet.Extensions/ExtensionLoader.cs:97"] },
+      "IntroStartupSong": { "ty": "string", "docs": "开场曲目：扩展内 .ogg 相对路径，或游戏自带曲目名。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:151"] },
+      "IntroStartupSongDelay": { "ty": "float", "default": 0, "docs": "开场曲延迟秒数。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:157"] },
+      "SequencerSpinUpTime": { "ty": "float", "default": 17, "docs": "Sequencer 启动时间。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:163"] },
+      "ActionsToRunOnSequencerStart": { "ty": "string", "docs": "Sequencer 启动时执行的 Actions 文件。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:169"] },
+      "SequencerFlagRequiredForStart": { "ty": "string", "docs": "启动 Sequencer 所需 flag。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:175"] },
+      "SequencerTargetID": { "ty": "string", "docs": "Sequencer 目标节点 id。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:181"] },
+      "WorkshopDescription": { "ty": "string", "docs": "创意工坊描述。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:187"] },
+      "WorkshopVisibility": { "ty": "int", "default": 2, "docs": "工坊可见性：0 public，1 friends，2 private。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:192"] },
+      "WorkshopTags": { "ty": "string", "docs": "工坊标签（逗号分隔）。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:197"] },
+      "WorkshopPreviewImagePath": { "ty": "string", "docs": "工坊预览图路径（项目内，16:9，<1MB）。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:202"] },
+      "WorkshopLanguage": { "ty": "string", "docs": "工坊语言。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:207"] },
+      "WorkshopPublishID": { "ty": "string", "default": "NONE", "docs": "工坊发布 ID，NONE 表示尚未发布。", "sources": ["Hacknet.Extensions/ExtensionInfo.cs:212"] }
+    }
+  },
+  "node": {
+    "root_tag": "Computer",
+    "root_attrs": {
+      "id": { "ty": "string", "default": "UNKNOWN", "docs": "节点 idName；未写时为 UNKNOWN。核心节点 id（playercomp / ispComp / jmail / academic）有特殊处理。", "sources": ["Hacknet/ComputerLoader.cs:54"] },
+      "name": { "ty": "string", "default": "UNKNOWN", "docs": "节点显示名；支持 #PLAYERNAME# 等替换占位符。", "sources": ["Hacknet/ComputerLoader.cs:58"] },
+      "security": { "ty": "int", "default": 0, "docs": "安全等级。", "sources": ["Hacknet/ComputerLoader.cs:62"] },
+      "type": { "ty": "string", "default": "1", "docs": "节点类型；type=\"empty\" 等价于 4。", "sources": ["Hacknet/ComputerLoader.cs:66"] },
+      "ip": { "ty": "string", "docs": "节点 IP；未写时由 NetworkMap.generateRandomIP() 随机生成。", "sources": ["Hacknet/ComputerLoader.cs:76"] },
+      "icon": { "ty": "string", "docs": "节点图标名。", "sources": ["Hacknet/ComputerLoader.cs:80"] },
+      "allowsDefaultBootModule": { "ty": "bool", "default": true, "docs": "是否允许默认启动模块。", "sources": ["Hacknet/ComputerLoader.cs:84"] }
+    },
+    "tags": {
+      "file": { "repeat": true, "attrs": { "path": {"ty":"string","default":"home"}, "name": {"ty":"string","default":"Data"}, "EduSafe": {"ty":"bool","default":true}, "EduSafeOnly": {"ty":"bool","default":false} }, "docs": "虚拟文件；内容为元素文本。内置 exe 写法：name 用游戏自带程序名，内容写 `#XXX#` 占位符（如 `#SSH_CRACK#`），加载时由 ComputerLoader.filter() 替换。", "sources": ["Hacknet/ComputerLoader.cs:100", "Hacknet/ComputerLoader.cs:1995-2047"] },
+      "customthemefile": { "attrs": { "path": {"ty":"string","default":"sys","docs":"目标目录：sys / home / bin / log；缺省为 sys。"}, "name": {"ty":"string","default":"Custom_x-server.sys","docs":"文件名；缺省为 Custom_x-server.sys。"}, "themePath": {"ty":"string","required":true,"docs":"主题文件相对路径；由 ThemeManager.getThemeDataStringForCustomTheme 读取。"} }, "repeat": true, "docs": "给节点放一个自定义主题文件：游戏把 themePath 指向的主题数据写成虚拟文件，玩家在节点上执行它即可切换主题。注意：缺省的 path/name 实为 home/Data.txt，与 VSIX 提示不一致。", "sources": ["Hacknet/ComputerLoader.cs:208-236", "Hacknet/ThemeManager.cs:604-606"] },
+      "ports": { "docs": "端口列表（逗号/空格分隔）；无法识别的条目被忽略。", "sources": ["Hacknet/ComputerLoader.cs:238", "Hacknet/ComputerLoader.cs:1221"] },
+      "positionNear": {
+        "repeat": true,
+        "attrs": { "target": {"ty":"ref"}, "position": {"ty":"int","default":1}, "total": {"ty":"int","default":3}, "force": {"ty":"bool","default":false}, "extraDistance": {"ty":"float","default":0} },
+        "docs": "仅设置节点在地图上的 location（不是链接）。延迟到全部节点加载后解析；找不到目标则位置不变。",
+        "effects": [ { "op": "resolve_ref", "attr": "target", "rel": "position_near", "phase": "post_all_loaded", "on_missing": "ignore" } ],
+        "sources": ["Hacknet/ComputerLoader.cs:244"]
+      },
+      "portsForCrack": {
+        "attrs": { "val": {"ty":"int","required":true,"default":-1,"docs":"当 val != -1 时写入 portsNeededForCrack = val - 1。"} },
+        "docs": "破解所需端口数；游戏实际写入 portsNeededForCrack = val - 1，val 缺省/缺失时不赋值。",
+        "effects": [ { "op": "set", "field": "portsNeededForCrack", "expr": {"sub":[{"attr":"val"},1]}, "guard": {"ne":[{"attr":"val"},-1]} } ],
+        "sources": ["Hacknet/ComputerLoader.cs:299"]
+      },
+      "proxy": { "attrs": { "time": {"ty":"float","default":1} }, "docs": "代理时间。", "sources": ["Hacknet/ComputerLoader.cs:282"] },
+      "firewall": {
+        "attrs": {
+          "level": {"ty":"int","default":1,"docs":"复杂度；<=0 时整台机器的防火墙被置空（等于没有防火墙）。"},
+          "solution": {"ty":"string","docs":"密码；写了它时 solutionLength = 字符数（属性名必须精确为小写 solution）。"},
+          "additionalTime": {"ty":"float","default":0,"docs":"每次分析多等待的秒数。"}
+        },
+        "docs": "防火墙。ComputerLoader 只读 level / solution / additionalTime；写 <firewall time=\"...\"> 会被忽略。",
+        "sources": ["Hacknet/ComputerLoader.cs:311-343", "Hacknet/Firewall.cs:42-55"]
+      },
+      "link": {
+        "repeat": true,
+        "attrs": { "target": {"ty":"ref","required":true,"docs":"Programs.getComputer 以 ip / idName / name 首命中解析。"} },
+        "docs": "立即解析的节点连接；找不到目标时静默忽略（不报错也不添加链接）。",
+        "effects": [ { "op": "resolve_ref", "attr": "target", "rel": "link", "phase": "immediate", "on_missing": "ignore" } ],
+        "sources": ["Hacknet/ComputerLoader.cs:344", "Hacknet/Programs.cs:1570"]
+      },
+      "dlink": {
+        "repeat": true,
+        "attrs": { "target": {"ty":"ref","required":true,"docs":"解析规则同 link，但延迟到 postAllLoadedActions。"} },
+        "docs": "延迟到全部节点加载后才解析的连接（用于前向引用）；找不到目标同样静默忽略。",
+        "effects": [ { "op": "resolve_ref", "attr": "target", "rel": "dlink", "phase": "post_all_loaded", "on_missing": "ignore" } ],
+        "sources": ["Hacknet/ComputerLoader.cs:357", "Hacknet/Programs.cs:1570"]
+      },
+      "trace": { "attrs": { "time": {"ty":"float"} }, "docs": "追踪时间。", "sources": ["Hacknet/ComputerLoader.cs:374"] },
+      "adminPass": { "docs": "管理员密码。", "sources": ["Hacknet/ComputerLoader.cs:383"] },
+      "admin": { "repeat": true, "attrs": { "username": {"ty":"string"} }, "docs": "管理员账户。", "sources": ["Hacknet/ComputerLoader.cs:396"] },
+      "account": { "repeat": true, "attrs": { "username": {"ty":"string"}, "password": {"ty":"string"}, "type": {"ty":"int"} }, "docs": "用户账户。", "sources": ["Hacknet/ComputerLoader.cs:462"] },
+      "ExternalCounterpart": {
+        "attrs": { "id": {"ty":"string","docs":"外部服务器名，传入 ExternalCounterpart.getIPForServerName。"}, "name": {"ty":"string","docs":"外部端点 idName。"} },
+        "docs": "外部服务器端点；不是 netMap 节点。",
+        "sources": ["Hacknet/ComputerLoader.cs:447", "Hacknet/ExternalCounterpart.cs:50"]
+      },
+      "portRemap": { "repeat": true, "docs": "端口重映射（逗号分隔）。格式错误抛 FormatException。", "sources": ["Hacknet/ComputerLoader.cs:438"] },
+      "messageBoard": { "repeat": true, "attrs": { "name": {"ty":"string"} }, "docs": "留言板 Daemon。", "sources": ["Hacknet/ComputerLoader.cs:710"] },
+      "memoryDumpFile": { "repeat": true, "docs": "内存转储文件元素。", "sources": ["Hacknet/ComputerLoader.cs:881"] },
+      "encryptedFile": { "repeat": true, "attrs": { "path": {"ty":"string","default":"home"} }, "docs": "加密文件。", "sources": ["Hacknet/ComputerLoader.cs:143"] },
+      "eosDevice": { "repeat": true, "docs": "EOS 设备。", "sources": ["Hacknet/ComputerLoader.cs:795"] },
+      "academicDatabase": { "docs": "学术数据库 Daemon。", "sources": ["Hacknet/ComputerLoader.cs:700"] },
+      "missionListingServer": { "attrs": { "name": {"ty":"string"}, "assignTag": {"ty":"string"} }, "docs": "任务列表服务器 Daemon。", "sources": ["Hacknet/ComputerLoader.cs:520"] },
+      "missionHubServer": { "attrs": { "missionFolderPath": {"ty":"string"} }, "docs": "任务中心 Daemon。", "sources": ["Hacknet/ComputerLoader.cs:600"] },
+      "variableMissionListingServer": { "docs": "可变任务列表服务器。", "sources": ["Hacknet/ComputerLoader.cs:578"] },
+      "DHSDaemon": { "docs": "DHS Daemon。", "sources": ["Hacknet/ComputerLoader.cs:653"] },
+      "DatabaseDaemon": { "docs": "数据库 Daemon。", "sources": ["Hacknet/ComputerLoader.cs:660"] },
+      "deathRowDatabase": { "docs": "死囚数据库 Daemon。", "sources": ["Hacknet/ComputerLoader.cs:690"] },
+      "MedicalDatabase": { "docs": "医疗数据库 Daemon。", "sources": ["Hacknet/ComputerLoader.cs:696"] },
+      "addWebServer": { "attrs": { "name": {"ty":"string"}, "url": {"ty":"string"} }, "docs": "网页服务器。", "sources": ["Hacknet/ComputerLoader.cs:760"] },
+      "addOnlineWebServer": { "attrs": { "name": {"ty":"string"}, "url": {"ty":"string"} }, "docs": "在线网页服务器。", "sources": ["Hacknet/ComputerLoader.cs:780"] },
+      "uploadServerDaemon": { "docs": "上传服务器 Daemon。", "sources": ["Hacknet/ComputerLoader.cs:850"] },
+      "addEmailDaemon": { "docs": "邮件 Daemon 附加项。", "sources": ["Hacknet/ComputerLoader.cs:540"] },
+      "addAvconDemoEndDaemon": { "docs": "Avcon 演示结束 Daemon。", "sources": ["Hacknet/ComputerLoader.cs:748"] },
+      "CreditsDaemon": { "docs": "制作人员 Daemon。", "sources": ["Hacknet/ComputerLoader.cs:610"] },
+      "DLCCredits": { "docs": "DLC 制作人员 Daemon。", "sources": ["Hacknet/ComputerLoader.cs:615"] },
+      "HeartMonitor": { "docs": "生命监测 Daemon。", "sources": ["Hacknet/ComputerLoader.cs:620"] },
+      "PointClicker": { "docs": "PointClicker Daemon。", "sources": ["Hacknet/ComputerLoader.cs:630"] },
+      "PorthackHeart": { "docs": "Porthack Heart Daemon。", "sources": ["Hacknet/ComputerLoader.cs:640"] },
+      "AircraftDaemon": { "docs": "飞行器 Daemon。", "sources": ["Hacknet/ComputerLoader.cs:645"] },
+      "Memory": { "docs": "Memory Daemon。", "sources": ["Hacknet/ComputerLoader.cs:650"] },
+      "SongChangerDaemon": { "docs": "切歌 Daemon。", "sources": ["Hacknet/ComputerLoader.cs:665"] },
+      "WhitelistAuthenticatorDaemon": { "docs": "白名单认证 Daemon。", "sources": ["Hacknet/ComputerLoader.cs:670"] },
+      "MarkovTextDaemon": { "docs": "Markov 文本 Daemon。", "sources": ["Hacknet/ComputerLoader.cs:675"] },
+      "LogoCustomConnectDisplayDaemon": { "docs": "自定义连接显示 Daemon。", "sources": ["Hacknet/ComputerLoader.cs:680"] },
+      "CustomConnectDisplayDaemon": { "docs": "自定义连接显示 Daemon。", "sources": ["Hacknet/ComputerLoader.cs:685"] },
+      "LogoDaemon": { "attrs": { "Name": {"ty":"string"}, "Logo": {"ty":"string"}, "Color": {"ty":"string"}, "ShowName": {"ty":"bool"} }, "docs": "Logo Daemon。", "sources": ["Hacknet/ComputerLoader.cs:685"] },
+      "IRCDaemon": { "attrs": { "name": {"ty":"string"}, "color": {"ty":"string"}, "generateJunk": {"ty":"bool"} }, "docs": "IRC Daemon；其 DelayedActions 可承载 Delay/DelayHost。", "sources": ["Hacknet/ComputerLoader.cs:635"] },
+      "FastActionHost": { "docs": "快速动作宿主；其 DelayedActions 可承载 Delay/DelayHost。", "sources": ["Hacknet/ComputerLoader.cs:820", "Hacknet/DelayableActionSystem.cs:129"] }
+    },
+    "daemons": {
+      "ispSystem": { "docs": "ISP Daemon。id=\"ispComp\" 的节点必须有它，否则 CheckAndAssignCoreServer 抛 InvalidOperationException。", "sources": ["Hacknet/ComputerLoader.cs:705", "Hacknet.Extensions/ExtensionLoader.cs:194"] },
+      "mailServer": { "attrs": { "name": {"ty":"string"}, "color": {"ty":"string"}, "generateJunk": {"ty":"bool"} }, "docs": "邮件服务器 Daemon。id=\"jmail\" 且带此 Daemon 才会绑定为 netMap.mailServer。", "sources": ["Hacknet/ComputerLoader.cs:635", "Hacknet.Extensions/ExtensionLoader.cs:189"] }
+    }
+  },
+  "mission": {
+    "root_tag": "mission",
+    "root_attrs": {
+      "id": { "ty": "string", "docs": "任务 id（运行期按任务文件路径/标题索引，id 主要作标识）。" },
+      "activeCheck": { "ty": "bool", "default": false, "docs": "是否启用 activeCheck 判定。", "sources": ["Hacknet/ComputerLoader.cs:1280"] },
+      "shouldIgnoreSenderVerification": { "ty": "bool", "default": false, "docs": "是否忽略邮件发送者校验。", "sources": ["Hacknet/ComputerLoader.cs:1284"] }
+    },
+    "tags": {
+      "goals": { "docs": "目标容器；必须存在且在其它段之前（readMission 找不到会抛 FormatException）。", "sources": ["Hacknet/ComputerLoader.cs:1290"] },
+      "goal": { "repeat": true, "attrs": { "type": {"ty":"enum","required":true,"values":["adddegree","clearfolder","databaseentrychange","delay","filechange","filedeletion","filedownload","fileupload","getadmin","getadminpasswordstring","getstring","hasflag","sendemail","wipedegrees"]}, "target": {"ty":"string"}, "file": {"ty":"string"}, "path": {"ty":"string"} }, "docs": "任务目标；未知 type 不会添加任何目标且不抛异常（静默忽略）。", "sources": ["Hacknet/ComputerLoader.cs:1327"] },
+      "missionStart": { "attrs": { "val": {"ty":"int","default":1}, "suppress": {"ty":"bool"} }, "docs": "任务开始时执行的 RunFunction 命令文本；扩展模式下默认被抑制并保存，由 ActivateSuppressedStartFunctionIfPresent 触发。", "sources": ["Hacknet/ComputerLoader.cs:1675"] },
+      "missionEnd": { "attrs": { "val": {"ty":"int","default":1} }, "docs": "任务结束时执行的 RunFunction 命令文本。", "sources": ["Hacknet/ComputerLoader.cs:1711"] },
+      "nextMission": { "attrs": { "IsSilent": {"ty":"bool","default":true} }, "docs": "下一任务文件路径或 NONE；缺失会抛 FormatException。", "sources": ["Hacknet/ComputerLoader.cs:1723"] },
+      "branchMissions": { "docs": "分支任务容器。", "sources": ["Hacknet/ComputerLoader.cs:1758"] },
+      "branch": { "repeat": true, "docs": "分支任务文件。", "sources": ["Hacknet/ComputerLoader.cs:1764"] },
+      "email": { "docs": "任务邮件。", "sources": ["Hacknet/ComputerLoader.cs:655"] },
+      "sender": { "docs": "邮件发送者。", "sources": ["Hacknet/ComputerLoader.cs:1820"] },
+      "subject": { "docs": "邮件主题。", "sources": ["Hacknet/ComputerLoader.cs:1830"] },
+      "body": { "docs": "邮件正文。", "sources": ["Hacknet/ComputerLoader.cs:1840"] },
+      "attachments": { "docs": "邮件附件容器；官方 Run Verification Tests 要求文件包含 </attachments>。", "sources": ["Hacknet.Misc/ExtensionTests.cs:172"] },
+      "note": { "attrs": { "title": {"ty":"string","required":true,"default":"Data"} }, "repeat": true, "docs": "附件中的笔记；`title` 是笔记标题，元素文本是正文，可重复出现。", "sources": ["Hacknet/ComputerLoader.cs:1941"] },
+      "posting": { "docs": "任务列表展示信息。", "sources": ["Hacknet/ComputerLoader.cs:1860"] },
+      "link": { "attrs": { "comp": {"ty":"ref","required":true,"docs":"Computer 的 idName；找不到时延迟到 postAllLoadedActions 再解析。"} }, "repeat": true, "docs": "附件中的计算机链接，可重复出现。", "sources": ["Hacknet/ComputerLoader.cs:1872"] },
+      "account": { "attrs": { "comp": {"ty":"ref","required":true}, "user": {"ty":"string","required":true}, "pass": {"ty":"string","required":true} }, "repeat": true, "docs": "附件中的账户信息，可重复出现；`comp` 找不到时静默丢弃。", "sources": ["Hacknet/ComputerLoader.cs:1909"] }
+    },
+    "required_children": ["goals", "nextMission"],
+    "goal_types": ["adddegree", "clearfolder", "databaseentrychange", "delay", "filechange", "filedeletion", "filedownload", "fileupload", "getadmin", "getadminpasswordstring", "getstring", "hasflag", "sendemail", "wipedegrees"]
+  },
+  "conditions": {
+    "OnAdminGained": { "attrs": { "target": {"ty":"ref"} }, "docs": "获得管理员权限时检查 target 节点。", "sources": ["Hacknet/SCOnAdminGained.cs:24", "Hacknet/SerializableCondition.cs:43"] },
+    "OnConnect": { "attrs": { "target": {"ty":"ref"}, "needsMissionComplete": {"ty":"bool","default":false}, "requiredFlags": {"ty":"string"} }, "docs": "连接 target 节点时检查。", "sources": ["Hacknet/SCOnConnect.cs:43", "Hacknet/SCOnConnect.cs:47", "Hacknet/SCOnConnect.cs:51"] },
+    "HasFlags": { "attrs": { "requiredFlags": {"ty":"string"} }, "docs": "要求玩家拥有 requiredFlags（逗号分隔）中的全部 flag。", "sources": ["Hacknet/SCHasFlags.cs:30"] },
+    "Instantly": { "attrs": { "needsMissionComplete": {"ty":"bool","default":false} }, "docs": "立即触发；needsMissionComplete=true 时访问 currentMission.isComplete()，currentMission 为空会空引用。", "sources": ["Hacknet/SCInstantly.cs:9", "Hacknet/SCInstantly.cs:21"] },
+    "OnDisconnect": { "attrs": { "target": {"ty":"ref"} }, "docs": "与 target 节点断开时检查。", "sources": ["Hacknet/SCOnDisconnect.cs:39"] }
+  },
+  "unregistered_conditions": {
+    "DoesNotHaveFlags": { "registered": false, "docs": "类 SCDoesNotHaveFlags 存在，但不在 SerializableCondition.Deserialize 的字典中（只有 5 个条件被注册），写入 ConditionalActions 会无法被反序列化。", "sources": ["Hacknet/SerializableCondition.cs:40", "Hacknet/SerializableCondition.cs:43"] }
+  },
+  "actions": {
+    "LoadMission": { "attrs": { "MissionName": {"ty":"string"} }, "sources": ["Hacknet/SerializableAction.cs:62", "Hacknet/SALoadMission.cs::DeserializeFromReader"] },
+    "RunFunction": { "attrs": { "FunctionName": {"ty":"string","required":true}, "FunctionValue": {"ty":"int","default":0}, "Delay": {"ty":"float","default":0}, "DelayHost": {"ty":"string"} }, "docs": "调用 MissionFunctions.runCommand(FunctionValue, FunctionName)；FunctionName 为空抛 FormatException。", "sources": ["Hacknet/SerializableAction.cs:63", "Hacknet/SARunFunction.cs::DeserializeFromReader"] },
+    "AddAsset": { "attrs": { "FileName": {"ty":"string"}, "FileContents": {"ty":"string"}, "TargetComp": {"ty":"ref"}, "TargetFolderpath": {"ty":"string"} }, "sources": ["Hacknet/SerializableAction.cs:64", "Hacknet/SAAddAsset.cs::DeserializeFromReader"] },
+    "AddMissionToHubServer": { "attrs": { "MissionFilepath": {"ty":"string"}, "TargetComp": {"ty":"ref"}, "AssignmentTag": {"ty":"string"}, "StartsComplete": {"ty":"bool"} }, "sources": ["Hacknet/SerializableAction.cs:65", "Hacknet/SAAddMissionToHubServer.cs::DeserializeFromReader"] },
+    "RemoveMissionFromHubServer": { "attrs": { "MissionFilepath": {"ty":"string"}, "TargetComp": {"ty":"ref"} }, "sources": ["Hacknet/SerializableAction.cs:66", "Hacknet/SARemoveMissionFromHubServer.cs::DeserializeFromReader"] },
+    "AddThreadToMissionBoard": { "attrs": { "TargetComp": {"ty":"ref"}, "MissionFilepath": {"ty":"string"} }, "sources": ["Hacknet/SerializableAction.cs:67", "Hacknet/SAAddThreadToMissionBoard.cs::DeserializeFromReader"] },
+    "AddIRCMessage": { "attrs": { "Author": {"ty":"string"}, "TargetComp": {"ty":"ref","required":true}, "Delay": {"ty":"float","default":0} }, "docs": "消息文本是元素内容（XMLContent）。Delay>0 时延迟宿主取自 TargetComp 所指节点（没有 DelayHost 属性），目标节点需带 IRCDaemon 或 DLCHubServer。", "sources": ["Hacknet/SerializableAction.cs:68", "Hacknet/SAAddIRCMessage.cs::DeserializeFromReader", "Hacknet/SAAddIRCMessage.cs:21"] },
+    "AddConditionalActions": { "attrs": { "Filepath": {"ty":"string","required":true}, "Delay": {"ty":"float","default":0}, "DelayHost": {"ty":"string"} }, "docs": "Delay<=0 立即 LoadIntoOS；Delay>0 要求 DelayHost 指向带 IRCDaemon/DLCHubServer/FastActionHost 的节点，否则运行期抛异常。", "sources": ["Hacknet/SerializableAction.cs:69", "Hacknet/SAAddConditionalActions.cs::DeserializeFromReader", "Hacknet/DelayableActionSystem.cs:129"] },
+    "CopyAsset": { "attrs": { "DestFileName": {"ty":"string"}, "DestFilePath": {"ty":"string"}, "DestComp": {"ty":"ref"}, "SourceComp": {"ty":"ref"}, "SourceFileName": {"ty":"string"}, "SourceFilePath": {"ty":"string"} }, "sources": ["Hacknet/SerializableAction.cs:70", "Hacknet/SACopyAsset.cs::DeserializeFromReader"] },
+    "CrashComputer": { "attrs": { "TargetComp": {"ty":"ref"}, "Delay": {"ty":"float","default":0}, "DelayHost": {"ty":"string"} }, "sources": ["Hacknet/SerializableAction.cs:71", "Hacknet/SACrashComputer.cs::DeserializeFromReader"] },
+    "DeleteFile": { "attrs": { "TargetComp": {"ty":"ref"}, "FilePath": {"ty":"string"}, "FileName": {"ty":"string"}, "Delay": {"ty":"float","default":0}, "DelayHost": {"ty":"string"} }, "sources": ["Hacknet/SerializableAction.cs:72", "Hacknet/SADeleteFile.cs::DeserializeFromReader"] },
+    "LaunchHackScript": { "attrs": { "Filepath": {"ty":"string"}, "Delay": {"ty":"float","default":0}, "DelayHost": {"ty":"string"}, "SourceComp": {"ty":"ref"}, "TargetComp": {"ty":"ref"}, "RequireLogsOnSource": {"ty":"bool"}, "RequireSourceIntact": {"ty":"bool"} }, "sources": ["Hacknet/SerializableAction.cs:73", "Hacknet/SALaunchHackScript.cs::DeserializeFromReader"] },
+    "SwitchToTheme": { "attrs": { "ThemePathOrName": {"ty":"string"}, "FlickerInDuration": {"ty":"float"}, "Delay": {"ty":"float","default":0}, "DelayHost": {"ty":"string"} }, "sources": ["Hacknet/SerializableAction.cs:74", "Hacknet/SASwitchToTheme.cs::DeserializeFromReader"] },
+    "StartScreenBleedEffect": { "sources": ["Hacknet/SerializableAction.cs:75", "Hacknet/SAStartScreenBleedEffect.cs::DeserializeFromReader"] },
+    "CancelScreenBleedEffect": { "sources": ["Hacknet/SerializableAction.cs:76", "Hacknet/SACancelScreenBleedEffect.cs::DeserializeFromReader"] },
+    "AppendToFile": { "attrs": { "TargetComp": {"ty":"ref"}, "TargetFolderpath": {"ty":"string"}, "TargetFilename": {"ty":"string"}, "Delay": {"ty":"float","default":0}, "DelayHost": {"ty":"string"} }, "sources": ["Hacknet/SerializableAction.cs:77", "Hacknet/SAAppendToFile.cs::DeserializeFromReader"] },
+    "KillExe": { "attrs": { "ExeName": {"ty":"string"}, "Delay": {"ty":"float","default":0}, "DelayHost": {"ty":"string"} }, "docs": "ExeName 为 * 时游戏把它改成空串，随后 Contains(\"\") 命中所有进程。", "sources": ["Hacknet/SerializableAction.cs:78", "Hacknet/SAKillExe.cs::DeserializeFromReader"] },
+    "ChangeAlertIcon": { "attrs": { "Type": {"ty":"string"}, "Target": {"ty":"ref"}, "Delay": {"ty":"float","default":0}, "DelayHost": {"ty":"string"} }, "sources": ["Hacknet/SerializableAction.cs:79", "Hacknet/SAChangeAlertIcon.cs::DeserializeFromReader"] },
+    "HideNode": { "attrs": { "TargetComp": {"ty":"ref"}, "Delay": {"ty":"float","default":0}, "DelayHost": {"ty":"string"} }, "sources": ["Hacknet/SerializableAction.cs:80", "Hacknet/SAHideNode.cs::DeserializeFromReader"] },
+    "GivePlayerUserAccount": { "attrs": { "TargetComp": {"ty":"ref"}, "Username": {"ty":"string"}, "Delay": {"ty":"float","default":0}, "DelayHost": {"ty":"string"} }, "sources": ["Hacknet/SerializableAction.cs:81", "Hacknet/SAGivePlayerUserAccount.cs::DeserializeFromReader"] },
+    "ChangeIP": { "attrs": { "TargetComp": {"ty":"ref"}, "NewIP": {"ty":"string"}, "Delay": {"ty":"float","default":0}, "DelayHost": {"ty":"string"} }, "sources": ["Hacknet/SerializableAction.cs:82", "Hacknet/SAChangeIP.cs::DeserializeFromReader"] },
+    "ChangeNetmapSortMethod": { "attrs": { "Method": {"ty":"string"} }, "sources": ["Hacknet/SerializableAction.cs:83", "Hacknet/SAChangeNetmapSortMethod.cs::DeserializeFromReader"] },
+    "SaveGame": { "attrs": { "Delay": {"ty":"float","default":0}, "DelayHost": {"ty":"string"} }, "sources": ["Hacknet/SerializableAction.cs:84", "Hacknet/SASaveGame.cs::DeserializeFromReader"] },
+    "HideAllNodes": { "docs": "隐藏所有节点。", "sources": ["Hacknet/SerializableAction.cs:85", "Hacknet/SAHideAllNodes.cs::DeserializeFromReader"] },
+    "ShowNode": { "attrs": { "Target": {"ty":"ref"}, "Delay": {"ty":"float","default":0}, "DelayHost": {"ty":"string"} }, "sources": ["Hacknet/SerializableAction.cs:86", "Hacknet/SAShowNode.cs::DeserializeFromReader"] },
+    "SetLock": { "attrs": { "Module": {"ty":"string"}, "IsLocked": {"ty":"bool"}, "IsHidden": {"ty":"bool"}, "Delay": {"ty":"float","default":0}, "DelayHost": {"ty":"string"} }, "sources": ["Hacknet/SerializableAction.cs:87", "Hacknet/SASetLock.cs::DeserializeFromReader"] }
+  },
+  "delayable_daemon_tags": ["IRCDaemon", "FastActionHost"],
+  "conditional_actions_root": "ConditionalActions",
+  "comment": "Attr ty uses simple names (string,int,float,bool,ref,enum). Sources are relative to _audit/decompiled/hacknet and are validated by `hnx schema verify`."
+}

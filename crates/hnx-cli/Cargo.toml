@@ -1,0 +1,26 @@
+[package]
+name = "hnx-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "hnx"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hnx-text = { path = "../hnx-text" }
+hnx-schema = { path = "../hnx-schema" }
+hnx-model = { path = "../hnx-model" }
+hnx-diag = { path = "../hnx-diag" }
+hnx-topo = { path = "../hnx-topo" }
+hnx-timeline = { path = "../hnx-timeline" }
+hnx-sim = { path = "../hnx-sim" }
+hnx-git = { path = "../hnx-git" }
+hnx-assets = { path = "../hnx-assets" }
+
+[dev-dependencies]
+tempfile.workspace = true

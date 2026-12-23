@@ -1,0 +1,5 @@
+<Computer id="router" name="Router" ip="10.9.9.9" badattr="1">
+  <link target="nowhere" />
+  <ExternalCounterpart id="avconServer" />
+  <portsforcrack val="2" />
+</Computer>

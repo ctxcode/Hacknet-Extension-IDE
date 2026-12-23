@@ -1,0 +1,24 @@
+[package]
+name = "hnx-workspace"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+hnx-text = { path = "../hnx-text" }
+hnx-schema = { path = "../hnx-schema" }
+hnx-xml = { path = "../hnx-xml" }
+hnx-model = { path = "../hnx-model" }
+hnx-mod = { path = "../hnx-mod" }
+hnx-diag = { path = "../hnx-diag" }
+hnx-topo = { path = "../hnx-topo" }
+hnx-timeline = { path = "../hnx-timeline" }
+hnx-sim = { path = "../hnx-sim" }
+hnx-git = { path = "../hnx-git" }
+hnx-assets = { path = "../hnx-assets" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

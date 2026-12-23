@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Computer id="ispComp"
+          name="ISP Management System"
+          allowsDefaultBootModule="true"
+          icon="laptop"
+          security="0"
+          type="empty">
+  <ports>22, 21, 25</ports>
+  <portsForCrack val="3" />
+  <ispSystem />
+  <link target="jmail" />
+</Computer>

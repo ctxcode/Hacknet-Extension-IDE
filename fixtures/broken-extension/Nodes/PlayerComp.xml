@@ -1,0 +1,5 @@
+<Computer id="playerComp" name="Workstation" type="empty">
+  <ports>21, 22</ports>
+  <portsForCrack val="101" />
+  <dlink target="ghostNode" />
+</Computer>

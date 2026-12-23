@@ -1,0 +1,10 @@
+<ConditionalActions>
+  <Instantly>
+    <RunFunction FunctionName="addFlags:booted" Delay="2" DelayHost="playerComp" FunctionValue="0" />
+    <AddConditionalActions Filepath="Actions/Next.xml" Delay="1" DelayHost="playerComp" />
+  </Instantly>
+  <HasFlags requiredFlags="go">
+    <RunFunction FunctionName="addRank" FunctionValue="1" Delay="1" DelayHost="ghostHost" />
+    <KillExe ExeName="*" Delay="1" DelayHost="routerComp" />
+  </HasFlags>
+</ConditionalActions>

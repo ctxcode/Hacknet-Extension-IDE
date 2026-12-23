@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HacknetExtension>
+  <Language>en-us</Language>
+  <Name>Topology Demo</Name>
+  <StartingVisibleNodes>playerComp</StartingVisibleNodes>
+  <StartingMission>Missions/Main.xml</StartingMission>
+  <StartingActions>Actions/Start.xml</StartingActions>
+  <Description>Fixture for hnx topo / chain / timeline.</Description>
+  <StartsWithTutorial>false</StartsWithTutorial>
+  <HasIntroStartup>false</HasIntroStartup>
+  <StartingTheme>HacknetMint</StartingTheme>
+</HacknetExtension>

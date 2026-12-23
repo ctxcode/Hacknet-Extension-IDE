@@ -1,0 +1,3 @@
+<Computer id="ispComp" name="ISP" type="empty">
+  <portsForCrack val="3" />
+</Computer>

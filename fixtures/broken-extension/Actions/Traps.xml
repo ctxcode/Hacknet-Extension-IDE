@@ -1,0 +1,15 @@
+<ConditionalActions>
+  <DoesNotHaveFlags requiredFlags="met_mail">
+    <RunFunction FunctionName="addRank" />
+  </DoesNotHaveFlags>
+  <Instantly needsMissionComplete="true">
+    <RunFunction FunctionName="addFlags:booted" FunctionValue="0" />
+    <RunFunction FunctionName="addRank" Delay="2" DelayHost="playerComp" />
+    <RunFunction FunctionName="addRank" Delay="2" DelayHost="nobody" />
+    <KillExe ExeName="*" />
+    <NotARealAction />
+  </Instantly>
+  <HasFlags requiredFlags="never_written">
+    <AddConditionalActions Filepath="" />
+  </HasFlags>
+</ConditionalActions>

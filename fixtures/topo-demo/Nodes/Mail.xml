@@ -1,0 +1,4 @@
+<Computer id="jmail" name="jmail" ip="146.175.59.98" type="1">
+  <IRCDaemon name="irc" />
+  <mailServer name="jmail Mail Server" />
+</Computer>

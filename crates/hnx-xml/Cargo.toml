@@ -1,0 +1,9 @@
+[package]
+name = "hnx-xml"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+hnx-text = { path = "../hnx-text" }
+thiserror.workspace = true

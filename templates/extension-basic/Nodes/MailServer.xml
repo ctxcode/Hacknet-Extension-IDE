@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Computer id="jmail"
+          name="jmail"
+          allowsDefaultBootModule="true"
+          ip="146.175.59.98"
+          security="3"
+          type="1">
+  <ports>80, 22, 21, 25</ports>
+  <portsForCrack val="5" />
+  <mailServer name="jmail Mail Server" color="50,237,212" generateJunk="true" />
+</Computer>
